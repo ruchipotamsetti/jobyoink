@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 13px/1.4 system-ui, sans-serif; width: 380px; margin: 0; padding: 12px; color: #1a1a1a; }
+    h1 { font-size: 15px; margin: 0 0 2px; }
+    .meta { color: #666; margin-bottom: 8px; min-height: 1em; }
+    textarea { width: 100%; box-sizing: border-box; height: 200px; font: 12px/1.4 ui-monospace, monospace; padding: 6px; border: 1px solid #ccc; border-radius: 6px; resize: vertical; }
+    .row { display: flex; gap: 8px; margin-top: 8px; }
+    button { flex: 1; padding: 8px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    #copy { background: #eee; }
+    #copyPrompt { background: #d97757; color: #fff; }
+    #status { margin-top: 6px; color: #2a7a2a; min-height: 1em; }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; color: #555; }
+    #template { height: 140px; margin-top: 6px; }
+    .hint { color: #888; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Reading page…</h1>
+  <div class="meta" id="meta"></div>
+  <textarea id="jd" spellcheck="false" placeholder="No job description found. Select the text on the page and reopen, or paste it here."></textarea>
+  <div class="row">
+    <button id="copy">Yoink JD</button>
+    <button id="copyPrompt">Yoink with prompt</button>
+  </div>
+  <div id="status"></div>
+  <details>
+    <summary>Edit prompt template</summary>
+    <textarea id="template" spellcheck="false"></textarea>
+    <div class="hint">Placeholders: {{title}} {{company}} {{location}} {{url}} {{description}}</div>
+  </details>
+  <script src="extract.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
