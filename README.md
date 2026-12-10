@@ -15,16 +15,44 @@ No servers, no accounts, no tracking. Everything runs locally in your browser.
 ## How to use it
 
 1. Open a job posting and click the JobYoink icon (or press **Alt+J**).
-2. Check the preview; edit it if you like.
+2. Check the preview. The info fields and the description are all editable.
 3. Click **Yoink JD** for the plain description, or **Yoink with prompt** to copy it wrapped in your prompt.
 4. Paste into Claude.
+
+## What you get
+
+```
+Role: Software Engineer
+Company: Baseten
+Location: San Francisco
+Location Type: Hybrid
+Employment Type: Full time
+Department: EPD
+Compensation: $200K – $400K
+Job ID: Not listed
+Link: https://jobs.ashbyhq.com/baseten/...
+
+--- JOB DESCRIPTION ---
+...
+• Competitive salary and meaningful equity
+...
+```
+
+A field the page doesn't show says **Not listed**, so you can tell a missing field from a failed grab. If Location Type isn't labelled anywhere but the description mentions exactly one arrangement, you'll see something like `Hybrid (from description)`.
+
+## How it finds the info fields
+
+1. **Site-specific spots**: Lever's header row, Greenhouse's pay block, Workday's job details (ignoring the job list beside it).
+2. **Labels on the page**: "Location Type: Hybrid", "Job requisition ID: JR123" and similar.
+3. **Structured data**: used after the visible page, because some sites get it wrong (Ashby marks hybrid jobs as remote there).
+4. **Text near the title, then the description**: keywords like Remote/Hybrid/Full-time and pay ranges like "$120,000 - $150,000".
 
 ## How it finds the description
 
 In order:
 
 1. **Your selection.** If you've highlighted text on the page, that wins.
-2. **Structured data.** The schema.org `JobPosting` that most career sites embed for search engines. This is the most reliable source.
+2. **Structured data.** The schema.org `JobPosting` that most career sites embed for search engines. If that copy has lost its formatting (Workday), the formatted page version is used instead.
 3. **Known sites.** Selectors for LinkedIn, Indeed, Greenhouse, Lever, Workday, Ashby, Glassdoor and Wellfound.
 4. **Best guess.** The text block that looks most like a job description (length plus words like "responsibilities" and "qualifications").
 
@@ -43,7 +71,9 @@ Works in Chrome, Edge, Brave, Arc and other Chromium browsers.
 
 Open the popup and expand **Edit prompt template**. Your template saves automatically and syncs across your browsers. Available placeholders:
 
-`{{title}}` `{{company}}` `{{location}}` `{{url}}` `{{description}}`
+`{{title}}` `{{company}}` `{{location}}` `{{location_type}}` `{{employment_type}}` `{{department}}` `{{compensation}}` `{{job_id}}` `{{url}}` `{{description}}`
+
+**Reset to default** restores the built-in prompt (handy after an update adds new fields).
 
 ## Permissions
 
