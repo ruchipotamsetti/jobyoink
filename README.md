@@ -1,4 +1,4 @@
-# JobYoink 🫳
+# JobYoink 
 
 **Yoink any job description in one click, ready to paste into Claude (or any AI) to tailor your resume.**
 
