@@ -36,7 +36,8 @@ const fill = (template) => { const data = values(); return template.replace(/\{\
 
 async function copy(text, label) {
   await navigator.clipboard.writeText(text);
-  $("status").textContent = `✓ ${label} yoinked — paste it into Claude.`;
+  $("status").className = "";
+  $("status").textContent = `✓ ${label} yoinked. Paste it into Claude.`;
   setTimeout(() => window.close(), 900);
 }
 
@@ -44,6 +45,7 @@ async function init() {
   const { template } = await chrome.storage.sync.get("template");
   $("template").value = template || DEFAULT_TEMPLATE;
   if (template && !template.includes("{{location_type}}")) {
+    $("status").className = "info";
     $("status").textContent = "Your saved prompt predates the new fields. Use “Reset to default” under Edit prompt template to add them.";
   }
   $("template").addEventListener("input", () => {
@@ -53,6 +55,7 @@ async function init() {
   $("reset").addEventListener("click", () => {
     $("template").value = DEFAULT_TEMPLATE;
     chrome.storage.sync.remove("template");
+    $("status").className = "info";
     $("status").textContent = "Prompt reset to default.";
   });
 
@@ -66,8 +69,14 @@ async function init() {
   }
 
   $("title").textContent = job.title || "Job description";
-  if (job.source) $("meta").textContent = (job.company || "") + `  (from ${job.source})`;
-  for (const k of FIELDS) $("f-" + k).value = job[k] || "";
+  $("meta").textContent = [job.company, job.location].filter(Boolean).join(" · ");
+  if (job.source) $("source").textContent = `Read from ${job.source}`;
+  for (const k of FIELDS) {
+    const input = $("f-" + k);
+    input.value = job[k] || "";
+    input.title = input.value; // long values (e.g. a pay sentence) show in full on hover
+    input.addEventListener("input", () => { input.title = input.value; });
+  }
   $("jd").value = job.description || "";
 }
 

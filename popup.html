@@ -2,45 +2,104 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
   <style>
-    body { font: 13px/1.4 system-ui, sans-serif; width: 400px; margin: 0; padding: 12px; color: #1a1a1a; }
-    h1 { font-size: 15px; margin: 0 0 2px; }
-    .meta { color: #666; margin-bottom: 8px; min-height: 1em; }
-    .fields { display: grid; grid-template-columns: 110px 1fr; gap: 4px 8px; align-items: center; margin-bottom: 8px; }
-    .fields label { color: #555; font-size: 12px; }
-    .fields input { font: 12px system-ui, sans-serif; padding: 3px 6px; border: 1px solid #ddd; border-radius: 4px; min-width: 0; }
-    .fields input:placeholder-shown { background: #fafafa; }
-    .fields input.key { border-color: #d97757; }
-    textarea { width: 100%; box-sizing: border-box; height: 170px; font: 12px/1.4 ui-monospace, monospace; padding: 6px; border: 1px solid #ccc; border-radius: 6px; resize: vertical; }
-    .row { display: flex; gap: 8px; margin-top: 8px; }
-    button { flex: 1; padding: 8px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    #copy { background: #eee; }
-    #copyPrompt { background: #d97757; color: #fff; }
-    #status { margin-top: 6px; color: #2a7a2a; min-height: 1em; }
-    details { margin-top: 10px; }
-    summary { cursor: pointer; color: #555; }
-    #template { height: 160px; margin-top: 6px; }
-    .hint { color: #888; font-size: 11px; display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
-    #reset { flex: none; background: none; color: #a0522d; padding: 0; font-weight: 500; font-size: 11px; }
+    /* Classifieds: newsprint, ink and a highlighter. Follows the system light/dark setting. */
+    :root {
+      --paper: #F4F1EA; --ink: #111111; --ink-2: #555555; --label: #666666; --faint: #8A857B;
+      --rule: #D9D3C7; --edge: #D9D3C7; --dash: #8A857B; --field: #FFFFFF;
+      --highlight: #FFE600; --on-highlight: #111111;
+      --primary-bg: #111111; --primary-fg: #F4F1EA; --ok: #2F6B3A;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #1C1B18; --ink: #EDE9E0; --ink-2: #A8A398; --label: #A8A398; --faint: #7E796F;
+        --rule: #3A3731; --edge: #3A3731; --dash: #6F6A60; --field: #24231F;
+        --primary-bg: #F4F1EA; --primary-fg: #111111; --ok: #9FD3A6;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { width: 380px; margin: 0; padding: 14px 16px 16px; background: var(--paper); color: var(--ink);
+           font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+    header { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    header img { width: 22px; height: 22px; }
+    header .name { font-family: Georgia, "Times New Roman", serif; font-size: 18px; }
+
+    #title { font-size: 15px; font-weight: 600; line-height: 1.3; margin: 0; }
+    #meta { color: var(--ink-2); margin: 2px 0 14px; min-height: 1em; }
+
+    /* The clipping: fields inside a dashed coupon border */
+    .coupon { position: relative; border: 1.5px dashed var(--dash); border-radius: 10px; padding: 6px 12px 2px; }
+    .coupon .snip { position: absolute; top: -9px; left: 14px; width: 18px; height: 18px; padding: 0 2px; background: var(--paper); color: var(--ink-2); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 0.5px solid var(--rule); }
+    .row:last-child { border-bottom: 0; }
+    .row label { color: var(--label); white-space: nowrap; }
+    .row input { flex: 1; min-width: 0; text-align: right; font: inherit; color: var(--ink); background: transparent;
+                 border: 1px solid transparent; border-radius: 6px; padding: 3px 6px; }
+    .row input:hover { border-color: var(--rule); }
+    .row input:focus { outline: none; border-color: var(--dash); background: var(--field); }
+    .row input::placeholder { color: var(--faint); font-style: italic; }
+    /* Highlighter on the fields that matter most, once they have a value */
+    .row input.mark:not(:placeholder-shown) { flex: 0 1 auto; field-sizing: content; max-width: 220px;
+      background: var(--highlight); color: var(--on-highlight); border-color: transparent; border-radius: 4px; transform: rotate(-1deg); }
+
+    .section { display: block; color: var(--label); margin: 14px 0 4px; }
+    textarea { width: 100%; font: 12px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+               background: var(--field); border: 1px solid var(--edge); border-radius: 10px; padding: 8px 10px; resize: vertical; }
+    textarea:focus { outline: none; border-color: var(--dash); }
+    #jd { height: 150px; }
+    #source { color: var(--faint); font-size: 11px; margin-top: 3px; min-height: 1em; }
+
+    .buttons { display: flex; gap: 8px; margin-top: 12px; }
+    button { flex: 1; font: inherit; font-weight: 500; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+    #copy { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+    #copyPrompt { background: var(--primary-bg); color: var(--primary-fg); border: 1px solid var(--primary-bg); }
+    button:hover { filter: brightness(0.94); }
+    #copy:hover { background: var(--rule); filter: none; }
+    button:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
+
+    #status { min-height: 1.2em; margin-top: 8px; text-align: center; color: var(--ok); }
+    #status.info { color: var(--ink-2); }
+
+    details { margin-top: 10px; border-top: 0.5px solid var(--rule); padding-top: 8px; }
+    summary { cursor: pointer; color: var(--label); }
+    #template { height: 150px; margin-top: 8px; }
+    .hint { display: flex; justify-content: space-between; gap: 8px; color: var(--faint); font-size: 11px; margin-top: 4px; }
+    #reset { flex: none; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline; font-size: 11px; font-weight: 400; }
   </style>
 </head>
 <body>
+  <header>
+    <img src="icons/icon-48.png" alt="">
+    <span class="name">JobYoink</span>
+  </header>
+
   <h1 id="title">Reading page…</h1>
-  <div class="meta" id="meta"></div>
-  <div class="fields">
-    <label for="f-location">Location</label><input id="f-location" placeholder="Not listed">
-    <label for="f-locationType">Location type</label><input id="f-locationType" class="key" placeholder="Not listed">
-    <label for="f-employmentType">Employment type</label><input id="f-employmentType" placeholder="Not listed">
-    <label for="f-department">Department</label><input id="f-department" placeholder="Not listed">
-    <label for="f-compensation">Compensation</label><input id="f-compensation" class="key" placeholder="Not listed">
-    <label for="f-jobId">Job ID</label><input id="f-jobId" placeholder="Not listed">
+  <div id="meta"></div>
+
+  <div class="coupon">
+    <svg class="snip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.6 8.6l10.4 10.4"/><path d="M8.6 15.4l10.4 -10.4"/>
+    </svg>
+    <div class="row"><label for="f-location">Location</label><input id="f-location" placeholder="Not listed"></div>
+    <div class="row"><label for="f-locationType">Location type</label><input id="f-locationType" class="mark" placeholder="Not listed"></div>
+    <div class="row"><label for="f-employmentType">Employment</label><input id="f-employmentType" placeholder="Not listed"></div>
+    <div class="row"><label for="f-department">Department</label><input id="f-department" placeholder="Not listed"></div>
+    <div class="row"><label for="f-compensation">Compensation</label><input id="f-compensation" class="mark" placeholder="Not listed"></div>
+    <div class="row"><label for="f-jobId">Job ID</label><input id="f-jobId" placeholder="Not listed"></div>
   </div>
-  <textarea id="jd" spellcheck="false" placeholder="No job description found. Select the text on the page and reopen, or paste it here."></textarea>
-  <div class="row">
+
+  <label class="section" for="jd">Description</label>
+  <textarea id="jd" spellcheck="false" placeholder="No job description found. Highlight it on the page and click the icon again, or paste it here."></textarea>
+  <div id="source"></div>
+
+  <div class="buttons">
     <button id="copy">Yoink JD</button>
     <button id="copyPrompt">Yoink with prompt</button>
   </div>
-  <div id="status"></div>
+  <div id="status" role="status"></div>
+
   <details>
     <summary>Edit prompt template</summary>
     <textarea id="template" spellcheck="false"></textarea>
@@ -49,6 +108,7 @@
       <button id="reset" type="button">Reset to default</button>
     </div>
   </details>
+
   <script src="extract.js"></script>
   <script src="popup.js"></script>
 </body>

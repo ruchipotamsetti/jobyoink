@@ -2,6 +2,8 @@
 
 **Yoink any job description in one click, ready to paste into Claude (or any AI) to tailor your resume.**
 
+![JobYoink popup in light and dark mode](docs/screenshot.png)
+
 No more dragging your cursor through "See more" buttons, sidebars and cookie banners. Click the icon, and you get the job title, company, location and a clean description on your clipboard, optionally already wrapped in your resume-tailoring prompt.
 
 No servers, no accounts, no tracking. Everything runs locally in your browser.
@@ -87,6 +89,14 @@ That's all.
 ## Contributing
 
 Job sites change their markup often. If a site doesn't yoink well, open an issue with the URL, or add an entry to the `SITES` list in `extract.js` and send a PR.
+
+## Design
+
+The look is "classifieds": newsprint, ink and a highlighter, like clipping a job ad out of the paper. The popup follows your system's light or dark mode automatically.
+
+## Credits
+
+The grab-hand and scissors icons are from [Tabler Icons](https://tabler.io/icons) (MIT License).
 
 ## License
 
