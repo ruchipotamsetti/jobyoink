@@ -8,7 +8,7 @@ No servers, no accounts, no tracking. Everything runs locally in your browser.
 
 ## Why JobYoink?
 
-- **Works on almost any career site**, not just a handful of job boards. Most applicant tracking systems (Greenhouse, Lever, Workday, Ashby and countless company career pages) quietly embed the job as structured data, and JobYoink reads it directly.
+- **Works on almost any career site**, not just a handful of job boards. Tested on Ashby, Greenhouse, Lever, Workable, Workday and Rippling, and most other career pages embed the job as structured data that JobYoink reads directly.
 - **Built-in prompt for AI.** Write your resume-tailoring prompt once; every yoink drops the job into it.
 - **Tiny and private.** No host permissions, no network requests, a few hundred lines of plain JavaScript you can read in five minutes.
 
@@ -38,11 +38,13 @@ Link: https://jobs.ashbyhq.com/baseten/...
 ...
 ```
 
-A field the page doesn't show says **Not listed**, so you can tell a missing field from a failed grab. If Location Type isn't labelled anywhere but the description mentions exactly one arrangement, you'll see something like `Hybrid (from description)`.
+A field the page doesn't show says **Not listed**, so you can tell a missing field from a failed grab. Anything guessed from the description text rather than read from a labelled field is marked, like `Hybrid (from description)` or `$92,800 - $139,200 (from description)`.
+
+Location Type always uses the same three words (Remote, Hybrid, On-site), so "100% Remote" becomes Remote. Company is the name shown on the page, not a legal entity from hidden data ("The Hartford", not "Hartford Fire Ins. Co").
 
 ## How it finds the info fields
 
-1. **Site-specific spots**: Lever's header row, Greenhouse's pay block, Workday's job details (ignoring the job list beside it).
+1. **Site-specific spots**: Lever's header row, Workable's header, Rippling's details panel, Greenhouse's pay block and job ID in the link, Workday's job details (ignoring the job list beside it).
 2. **Labels on the page**: "Location Type: Hybrid", "Job requisition ID: JR123" and similar.
 3. **Structured data**: used after the visible page, because some sites get it wrong (Ashby marks hybrid jobs as remote there).
 4. **Text near the title, then the description**: keywords like Remote/Hybrid/Full-time and pay ranges like "$120,000 - $150,000".
@@ -84,7 +86,7 @@ That's all.
 
 ## Contributing
 
-Job sites change their markup often. If a site doesn't yoink well, open an issue with the URL, or add a selector to the `SITES` list in `extract.js` and send a PR.
+Job sites change their markup often. If a site doesn't yoink well, open an issue with the URL, or add an entry to the `SITES` list in `extract.js` and send a PR.
 
 ## License
 

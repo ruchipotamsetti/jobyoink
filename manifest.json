@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "JobYoink",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Yoink any job description in one click, ready to paste into Claude to tailor your resume.",
   "permissions": ["activeTab", "scripting", "storage"],
   "action": {
