@@ -37,7 +37,7 @@ const fill = (template) => { const data = values(); return template.replace(/\{\
 async function copy(text, label) {
   await navigator.clipboard.writeText(text);
   $("status").className = "";
-  $("status").textContent = `✓ ${label} yoinked. Paste it into Claude.`;
+  $("status").textContent = `${label} yoinked. Paste it into Claude.`;
   setTimeout(() => window.close(), 900);
 }
 
@@ -46,7 +46,7 @@ async function init() {
   $("template").value = template || DEFAULT_TEMPLATE;
   if (template && !template.includes("{{location_type}}")) {
     $("status").className = "info";
-    $("status").textContent = "Your saved prompt predates the new fields. Use “Reset to default” under Edit prompt template to add them.";
+    $("status").textContent = "Your saved prompt predates the new fields. Use 'Reset to default' under Edit prompt template to add them.";
   }
   $("template").addEventListener("input", () => {
     const t = $("template").value;
